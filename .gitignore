@@ -1,0 +1,35 @@
+*.csv
+*.docx
+*.xlsx
+*.pdf
+*.png
+# Node modules (if using Node.js)
+node_modules/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Environment variables (IMPORTANT)
+.env
+
+# VS Code settings
+.vscode/
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Build / output folders
+dist/
+build/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Temporary files
+*.tmp
+*.temp

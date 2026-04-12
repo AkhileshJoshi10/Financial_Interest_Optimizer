@@ -1,441 +1,193 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loan ROI Optimization Infographic</title>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@700;800&display=swap"
-        rel="stylesheet">
-    <style>
-        :root {
-            --primary: #003366;
-            --secondary: #004d99;
-            --accent: #e6f2ff;
-            --text-dark: #1a1a1a;
-            --text-light: #4a4a4a;
-            --white: #ffffff;
-            --grey-bg: #f8f9fa;
-            --border: #dee2e6;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-print-color-adjust: exact;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--grey-bg);
-            color: var(--text-dark);
-            line-height: 1.4;
-        }
-
-        /* A3 Portrait Dimensions */
-        .page {
-            width: 297mm;
-            min-height: 420mm;
-            margin: 20px auto;
-            background: white;
-            padding: 12mm;
-            position: relative;
-            box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
-            display: flex;
-            flex-direction: column;
-        }
-
-        @media screen and (max-width: 300mm) {
-            .page {
-                width: 95vw;
-                min-height: auto;
-                padding: 5mm;
-                margin: 10px auto;
-            }
-
-            h1 {
-                font-size: 28pt;
-            }
-
-            .subtitle {
-                font-size: 14pt;
-            }
-        }
-
-        @media print {
-            body {
-                background: none;
-                padding: 0;
-            }
-
-            .page {
-                margin: 0;
-                box-shadow: none;
-                width: 297mm;
-                height: 420mm;
-                overflow: hidden;
-                /* Keep fixed for print */
-            }
-        }
-
-        /* Header */
-        header {
-            text-align: center;
-            padding-bottom: 20px;
-            border-bottom: 4px solid var(--primary);
-            margin-bottom: 30px;
-        }
-
-        h1 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 42pt;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 5px;
-        }
-
-        .subtitle {
-            font-size: 18pt;
-            color: var(--secondary);
-            font-weight: 600;
-        }
-
-        /* Layout Grid */
-        .grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-            flex-grow: 1;
-        }
-
-        section {
-            background: var(--white);
-            border-radius: 12px;
-            padding: 20px;
-            border: 1px solid var(--border);
-            position: relative;
-        }
-
-        .full-width {
-            grid-column: span 2;
-        }
-
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 15px;
-            border-bottom: 2px solid var(--accent);
-            padding-bottom: 10px;
-        }
-
-        .section-header i {
-            color: var(--primary);
-            width: 28px;
-            height: 28px;
-        }
-
-        h2 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 18pt;
-            color: var(--primary);
-            text-transform: uppercase;
-        }
-
-        /* Content Styles */
-        p,
-        li {
-            font-size: 11pt;
-            color: var(--text-light);
-            margin-bottom: 8px;
-        }
-
-        .impact-list {
-            list-style: none;
-        }
-
-        .impact-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-
-        .impact-list li i {
-            color: var(--primary);
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
-
-        /* Problem/Solution Blocks */
-        .highlight-box {
-            background: var(--accent);
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 10px;
-        }
-
-        /* Methodology Flow */
-        .method-steps {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            margin-top: 15px;
-        }
-
-        .step {
-            flex: 1;
-            text-align: center;
-            font-size: 9pt;
-            background: var(--accent);
-            padding: 10px;
-            border-radius: 6px;
-            font-weight: 600;
-            color: var(--primary);
-            border: 1px solid var(--primary);
-        }
-
-        /* EDA Section */
-        .graph-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-top: 15px;
-        }
-
-        .graph-card {
-            text-align: center;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 10px;
-        }
-
-        .graph-card img {
-            width: 100%;
-            height: auto;
-            border-radius: 4px;
-        }
-
-        .graph-label {
-            font-size: 9pt;
-            font-weight: 700;
-            margin-top: 5px;
-            color: var(--primary);
-        }
-
-        /* Footer */
-        footer {
-            margin-top: 30px;
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 25px;
-            border-top: 2px solid var(--primary);
-            padding-top: 20px;
-        }
-
-        .future-scope {
-            background: var(--primary);
-            color: white;
-            padding: 15px;
-            border-radius: 12px;
-        }
-
-        .future-scope h3 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 14pt;
-            margin-bottom: 10px;
-        }
-
-        .future-scope ul {
-            list-style: none;
-            font-size: 10pt;
-        }
-
-        .future-scope li::before {
-            content: "→ ";
-            font-weight: bold;
-        }
-
-        /* Background Graphics */
-        .bg-shape {
-            position: absolute;
-            z-index: -1;
-            opacity: 0.05;
-        }
-
-        .shape-tl {
-            top: -50px;
-            left: -50px;
-            width: 300px;
-            height: 300px;
-            background: var(--primary);
-            border-radius: 50%;
-        }
-
-        .shape-br {
-            bottom: -100px;
-            right: -100px;
-            width: 400px;
-            height: 400px;
-            background: var(--primary);
-            border-radius: 50%;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Rate of Interest Optimization</title>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact}
+body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#0a1628 0%,#0d2045 50%,#0a1628 100%);min-height:100vh;padding:20px}
+.page{width:297mm;min-height:420mm;margin:0 auto;background:linear-gradient(160deg,#0d2045 0%,#081530 100%);padding:14mm;border:1px solid rgba(99,179,255,0.15);position:relative;overflow:hidden;border-radius:16px;box-shadow:0 0 80px rgba(0,80,200,0.3)}
+.page::before{content:'';position:absolute;top:-200px;right:-200px;width:500px;height:500px;background:radial-gradient(circle,rgba(0,120,255,0.12) 0%,transparent 70%);pointer-events:none}
+.page::after{content:'';position:absolute;bottom:-200px;left:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(0,200,150,0.08) 0%,transparent 70%);pointer-events:none}
+header{text-align:center;padding-bottom:20px;border-bottom:1px solid rgba(99,179,255,0.2);margin-bottom:28px;position:relative}
+header::after{content:'';position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:200px;height:2px;background:linear-gradient(90deg,transparent,#3b9eff,transparent)}
+h1{font-family:'Montserrat',sans-serif;font-size:36pt;color:#fff;text-transform:uppercase;letter-spacing:3px;margin-bottom:6px;text-shadow:0 0 40px rgba(59,158,255,0.4)}
+.subtitle{font-size:14pt;color:#63b3ff;font-weight:600;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;position:relative;z-index:1}
+.full-width{grid-column:span 2}
+section{background:rgba(255,255,255,0.04);border-radius:12px;padding:18px;border:1px solid rgba(99,179,255,0.12);position:relative;overflow:hidden;backdrop-filter:blur(4px)}
+section::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(99,179,255,0.5),transparent)}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid rgba(99,179,255,0.12)}
+.icon-wrap{width:34px;height:34px;background:rgba(59,158,255,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(59,158,255,0.25);flex-shrink:0}
+.icon-wrap i{color:#63b3ff;width:18px;height:18px}
+h2{font-family:'Montserrat',sans-serif;font-size:13pt;color:#e8f4ff;text-transform:uppercase;letter-spacing:1px}
+p,li{font-size:10pt;color:#8ab4d4;margin-bottom:7px;line-height:1.6}
+.impact-list{list-style:none}
+.impact-list li{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;padding:8px 10px;background:rgba(255,255,255,0.03);border-radius:8px;border:1px solid rgba(99,179,255,0.07);transition:background 0.2s}
+.impact-list li i{color:#3b9eff;flex-shrink:0;margin-top:1px;width:16px;height:16px}
+.impact-list li span{color:#a8cce8;font-size:10pt;line-height:1.5}
+.method-steps{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.step{flex:1;text-align:center;font-size:8.5pt;background:rgba(59,158,255,0.08);padding:10px 6px;border-radius:8px;font-weight:600;color:#63b3ff;border:1px solid rgba(59,158,255,0.2);position:relative}
+.step-num{display:block;font-size:7pt;color:#3b9eff;opacity:0.8;margin-bottom:4px;font-weight:700}
+.arrow{color:rgba(59,158,255,0.3);display:flex;align-items:center;font-size:14px;margin-top:10px;align-self:center}
+.graph-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.graph-card{text-align:center;border:1px solid rgba(99,179,255,0.12);border-radius:8px;padding:10px;background:rgba(255,255,255,0.03);overflow:hidden}
+.graph-card img{width:100%;height:auto;border-radius:4px;opacity:0.9}
+.graph-label{font-size:8.5pt;font-weight:700;margin-top:6px;color:#63b3ff;letter-spacing:0.5px}
+.impact-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:6px}
+.highlight-box{background:rgba(59,158,255,0.07);padding:14px;border-radius:8px;border:1px solid rgba(59,158,255,0.15);position:relative;overflow:hidden}
+.highlight-box::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,#3b9eff,#00c8a0)}
+.highlight-box strong{color:#e8f4ff;font-size:10.5pt;display:block;margin-bottom:6px}
+.highlight-box p{font-size:9.5pt;color:#7aaac6;margin:0}
+footer{margin-top:22px;display:grid;grid-template-columns:2fr 1fr;gap:20px;border-top:1px solid rgba(99,179,255,0.15);padding-top:22px;position:relative;z-index:1}
+footer::before{content:'';position:absolute;top:-1px;left:0;width:120px;height:2px;background:linear-gradient(90deg,#3b9eff,transparent)}
+.conclusion-section{border:none;padding:0;background:none}
+.future-scope{background:linear-gradient(135deg,rgba(59,158,255,0.15),rgba(0,200,150,0.1));border:1px solid rgba(59,158,255,0.25);padding:16px;border-radius:12px;position:relative;overflow:hidden}
+.future-scope::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#3b9eff,#00c8a0)}
+.future-scope h3{font-family:'Montserrat',sans-serif;font-size:12pt;color:#e8f4ff;margin-bottom:12px;letter-spacing:1px;text-transform:uppercase}
+.future-scope ul{list-style:none;font-size:9.5pt}
+.future-scope li{color:#8ab4d4;padding:5px 0;padding-left:16px;position:relative;border-bottom:1px solid rgba(99,179,255,0.08)}
+.future-scope li:last-child{border-bottom:none}
+.future-scope li::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,#3b9eff,#00c8a0)}
+.badge{display:inline-flex;align-items:center;gap:5px;background:rgba(59,158,255,0.1);border:1px solid rgba(59,158,255,0.2);border-radius:20px;padding:3px 10px;font-size:8.5pt;color:#63b3ff;margin-bottom:14px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.stat-box{background:rgba(59,158,255,0.07);border:1px solid rgba(59,158,255,0.12);border-radius:8px;padding:10px 12px;text-align:center}
+.stat-val{font-size:18pt;font-weight:800;color:#3b9eff;line-height:1;display:block}
+.stat-lbl{font-size:7.5pt;color:#6a9ab8;margin-top:4px;display:block;letter-spacing:0.5px}
+@media print{body{background:none;padding:0}.page{width:297mm;height:420mm;margin:0;border:none;border-radius:0;box-shadow:none}}
+</style>
 </head>
-
 <body>
+<div class="page">
+<header>
+  <h1>Loan Rate of Interest Optimization</h1>
+  <div class="subtitle">Machine Learning · Predictive Analytics · Risk-Based Pricing</div>
+</header>
 
-    <div class="page">
-        <div class="bg-shape shape-tl"></div>
-        <div class="bg-shape shape-br"></div>
-
-        <header>
-            <h1>Loan Rate of Interest Optimization</h1>
-            <div class="subtitle">Using Machine Learning & Predictive Analytics</div>
-        </header>
-
-        <div class="grid">
-            <!-- OVERVIEW -->
-            <section class="full-width">
-                <div class="section-header">
-                    <i data-lucide="info"></i>
-                    <h2>Project Overview</h2>
-                </div>
-                <p>This project leverages cutting-edge machine learning algorithms to predict borrower default
-                    probabilities with high precision. By integrating predictive analytics into the lending cycle, we
-                    dynamically optimize interest rates based on real-time customer data, significantly improving
-                    institutional profitability while effectively mitigating credit risk.</p>
-            </section>
-
-            <!-- PROBLEM & SOLUTION -->
-            <section>
-                <div class="section-header">
-                    <i data-lucide="alert-triangle"></i>
-                    <h2>Problem Statement</h2>
-                </div>
-                <ul class="impact-list">
-                    <li><i data-lucide="x-circle"></i> Rigid, fixed interest rate structures fail to capture individual
-                        risk.</li>
-                    <li><i data-lucide="x-circle"></i> Lack of personalized pricing leads to high-risk exposure.</li>
-                    <li><i data-lucide="x-circle"></i> Inefficient risk assessment results in elevated NPAs.</li>
-                    <li><i data-lucide="x-circle"></i> Revenue loss due to underpricing risk or overpricing safe loans.
-                    </li>
-                </ul>
-            </section>
-
-            <section>
-                <div class="section-header">
-                    <i data-lucide="check-circle"></i>
-                    <h2>Proposed Solution</h2>
-                </div>
-                <ul class="impact-list">
-                    <li><i data-lucide="target"></i> Predictive modeling for Default Probability (PD).</li>
-                    <li><i data-lucide="trending-up"></i> Dynamic, risk-based Interest Rate optimization.</li>
-                    <li><i data-lucide="layout"></i> Interactive Streamlit Dashboard for real-time decisioning.</li>
-                    <li><i data-lucide="bar-chart-2"></i> Visual trade-off analysis between Risk and Return.</li>
-                </ul>
-            </section>
-
-            <!-- METHODOLOGY -->
-            <section class="full-width">
-                <div class="section-header">
-                    <i data-lucide="settings"></i>
-                    <h2>Methodology</h2>
-                </div>
-                <div class="method-steps">
-                    <div class="step">1. Data Collection<br>(20k Records)</div>
-                    <div class="step">2. Preprocessing &<br>Cleaning</div>
-                    <div class="step">3. Feature<br>Engineering</div>
-                    <div class="step">4. Model Training<br>(XGBoost/LogReg)</div>
-                    <div class="step">5. Evaluation<br>(ROC-AUC/Recall)</div>
-                    <div class="step">6. ROI Optimization<br>Logic</div>
-                    <div class="step">7. Dashboard<br>Deployment</div>
-                </div>
-            </section>
-
-            <!-- EDA -->
-            <section class="full-width">
-                <div class="section-header">
-                    <i data-lucide="search"></i>
-                    <h2>Exploratory Data Analysis (EDA)</h2>
-                </div>
-                <div class="graph-grid">
-                    <div class="graph-card">
-                        <img src="extracted_graphs/graph_1.png" alt="Default Distribution">
-                        <div class="graph-label">Loan Default Distribution</div>
-                    </div>
-                    <div class="graph-card">
-                        <img src="extracted_graphs/graph_3.png" alt="Income vs Default">
-                        <div class="graph-label">Income vs Default Trend</div>
-                    </div>
-                    <div class="graph-card">
-                        <img src="extracted_graphs/graph_4.png" alt="Interest Rate Distribution">
-                        <div class="graph-label">Interest Rate vs Default Density</div>
-                    </div>
-                    <div class="graph-card">
-                        <img src="extracted_graphs/graph_5.png" alt="ROC Curve">
-                        <div class="graph-label">Model Performance (ROC Curve)</div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- IMPACT -->
-            <section class="full-width">
-                <div class="section-header">
-                    <i data-lucide="shield"></i>
-                    <h2>Business & Industry Impact</h2>
-                </div>
-                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
-                    <div class="highlight-box">
-                        <strong>For Banks</strong>
-                        <p style="font-size: 10pt;">Optimized pricing, reduced NPAs, and enhanced portfolio stability.
-                        </p>
-                    </div>
-                    <div class="highlight-box">
-                        <strong>For Customers</strong>
-                        <p style="font-size: 10pt;">Fair, personalized rates based on financial merit and transparency.
-                        </p>
-                    </div>
-                    <div class="highlight-box">
-                        <strong>For Industry</strong>
-                        <p style="font-size: 10pt;">Scalable AI-driven fintech solutions and huge competitive advantage.
-                        </p>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <footer>
-            <section style="border: none; padding: 0;">
-                <div class="section-header">
-                    <i data-lucide="flag"></i>
-                    <h2>Conclusion</h2>
-                </div>
-                <p>This project successfully demonstrates that machine learning can transform lending from a static
-                    process to a prescriptive financial ecosystem. By moving from simple binary classification to
-                    risk-adjusted pricing optimization, financial institutions can maximize ROI while promoting
-                    responsible lending practices.</p>
-            </section>
-
-            <div class="future-scope">
-                <h3>Future Scope</h3>
-                <ul>
-                    <li>Integration with Real-Time Banking Core</li>
-                    <li>Implementation of Deep Neural Networks</li>
-                    <li>Dynamic Macroeconomic Factor Modeling</li>
-                    <li>Automated Model Retraining Pipelines</li>
-                </ul>
-            </div>
-        </footer>
+<div class="grid">
+  <section class="full-width">
+    <div class="section-header">
+      <div class="icon-wrap"><i data-lucide="cpu"></i></div>
+      <h2>Project Overview</h2>
     </div>
+    <p>This project leverages cutting-edge machine learning to predict borrower default probabilities with high precision. By integrating predictive analytics into the lending cycle, interest rates are dynamically optimized based on real-time customer data — significantly improving institutional profitability while mitigating credit risk.</p>
+    <div class="stat-row">
+      <div class="stat-box"><span class="stat-val">20K</span><span class="stat-lbl">Loan Records</span></div>
+      <div class="stat-box"><span class="stat-val" style="color:#00c8a0">99.6%</span><span class="stat-lbl">XGBoost AUC</span></div>
+    </div>
+  </section>
 
-    <script>
-        lucide.createIcons();
-    </script>
+  <section>
+    <div class="section-header">
+      <div class="icon-wrap"><i data-lucide="alert-triangle"></i></div>
+      <h2>Problem Statement</h2>
+    </div>
+    <ul class="impact-list">
+      <li><i data-lucide="x-circle"></i><span>Rigid fixed-rate structures fail to capture individual borrower risk</span></li>
+      <li><i data-lucide="x-circle"></i><span>Lack of personalized pricing leads to high-risk exposure</span></li>
+      <li><i data-lucide="x-circle"></i><span>Inefficient risk assessment results in elevated NPAs</span></li>
+      <li><i data-lucide="x-circle"></i><span>Revenue loss from underpricing risk or overpricing safe loans</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-header">
+      <div class="icon-wrap" style="background:rgba(0,200,150,0.15);border-color:rgba(0,200,150,0.25)"><i data-lucide="check-circle" style="color:#00c8a0"></i></div>
+      <h2>Proposed Solution</h2>
+    </div>
+    <ul class="impact-list">
+      <li><i data-lucide="target" style="color:#00c8a0"></i><span>Predictive modeling for Default Probability (PD) estimation</span></li>
+      <li><i data-lucide="trending-up" style="color:#00c8a0"></i><span>Dynamic risk-based interest rate optimization per borrower</span></li>
+      <li><i data-lucide="layout" style="color:#00c8a0"></i><span>Interactive Streamlit dashboard for real-time decisioning</span></li>
+      <li><i data-lucide="bar-chart-2" style="color:#00c8a0"></i><span>Visual trade-off analysis between risk and return</span></li>
+    </ul>
+  </section>
+
+  <section class="full-width">
+    <div class="section-header">
+      <div class="icon-wrap"><i data-lucide="settings"></i></div>
+      <h2>Methodology Pipeline</h2>
+    </div>
+    <div class="method-steps">
+      <div class="step"><span class="step-num">01</span>Data Collection<br>(20k Records)</div>
+      <div class="step"><span class="step-num">02</span>Preprocessing<br>& Cleaning</div>
+      <div class="step"><span class="step-num">03</span>Feature<br>Engineering</div>
+      <div class="step"><span class="step-num">04</span>Model Training<br>XGBoost / LR</div>
+      <div class="step"><span class="step-num">05</span>Evaluation<br>ROC-AUC / F1</div>
+      <div class="step"><span class="step-num">06</span>ROI Optimization<br>Logic</div>
+      <div class="step"><span class="step-num">07</span>Dashboard<br>Deployment</div>
+    </div>
+  </section>
+
+  <section class="full-width">
+    <div class="section-header">
+      <div class="icon-wrap"><i data-lucide="search"></i></div>
+      <h2>Exploratory Data Analysis</h2>
+    </div>
+    <div class="graph-grid">
+      <div class="graph-card">
+        <img src="extracted_graphs/graph_1.png" alt="Default Distribution">
+        <div class="graph-label">Loan Default Distribution</div>
+      </div>
+      <div class="graph-card">
+        <img src="extracted_graphs/graph_3.png" alt="Income vs Default">
+        <div class="graph-label">Income vs Default Trend</div>
+      </div>
+      <div class="graph-card">
+        <img src="extracted_graphs/graph_4.png" alt="Interest Rate Distribution">
+        <div class="graph-label">Interest Rate vs Default Density</div>
+      </div>
+      <div class="graph-card">
+        <img src="extracted_graphs/graph_5.png" alt="ROC Curve">
+        <div class="graph-label">Model Performance — ROC Curve</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="full-width">
+    <div class="section-header">
+      <div class="icon-wrap"><i data-lucide="shield"></i></div>
+      <h2>Business & Industry Impact</h2>
+    </div>
+    <div class="impact-grid">
+      <div class="highlight-box">
+        <strong>For Banks</strong>
+        <p>Optimized pricing, reduced NPAs, and enhanced portfolio stability through data-driven decisioning.</p>
+      </div>
+      <div class="highlight-box">
+        <strong>For Customers</strong>
+        <p>Fair, personalized interest rates based on individual financial merit and transparent risk scoring.</p>
+      </div>
+      <div class="highlight-box">
+        <strong>For Industry</strong>
+        <p>Scalable AI-driven fintech solutions delivering significant competitive advantage and market leadership.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <section class="conclusion-section">
+    <div class="section-header" style="border-bottom:1px solid rgba(99,179,255,0.12)">
+      <div class="icon-wrap"><i data-lucide="flag"></i></div>
+      <h2>Conclusion</h2>
+    </div>
+    <p>This project demonstrates that machine learning can transform lending from a static process into a prescriptive financial ecosystem. By moving from binary classification to risk-adjusted pricing optimization, financial institutions can maximize ROI while promoting responsible lending practices — creating value for all stakeholders in the credit chain.</p>
+  </section>
+  <div class="future-scope">
+    <h3>Future Scope</h3>
+    <ul>
+      <li>Integration with Real-Time Banking Core</li>
+      <li>Deep Neural Network Implementation</li>
+      <li>Dynamic Macroeconomic Factor Modeling</li>
+      <li>Automated Model Retraining Pipelines</li>
+    </ul>
+  </div>
+</footer>
+</div>
+<script>lucide.createIcons();</script>
 </body>
-
 </html>
